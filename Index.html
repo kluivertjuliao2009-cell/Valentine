@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Sacramento&family=Indie+Flower&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff85a1;
+            --soft-pink: #fbb1bd;
+            --deep-pink: #ff4d6d;
+            --glass: rgba(255, 255, 255, 0.7);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffb3c1 100%);
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Floating Background Hearts */
+        .heart {
+            position: absolute;
+            color: var(--primary-pink);
+            pointer-events: none;
+            animation: float 6s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Main Glass Card */
+        #container {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 2.5rem;
+            border-radius: 40px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            max-width: 450px;
+            width: 85%;
+            z-index: 10;
+            transition: all 0.8s ease;
+        }
+
+        h1 {
+            font-family: 'Sacramento', cursive;
+            color: var(--deep-pink);
+            font-size: 3.8rem;
+            margin: 0 0 1rem 0;
+        }
+
+        .gif-container img {
+            width: 100%;
+            max-width: 220px;
+            border-radius: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border: 5px solid white;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 2rem;
+        }
+
+        button {
+            padding: 14px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #yesBtn {
+            background: var(--deep-pink);
+            color: white;
+            box-shadow: 0 5px 20px rgba(255, 77, 109, 0.4);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4); }
+            50% { transform: scale(1.08); box-shadow: 0 5px 25px rgba(255, 77, 109, 0.6); }
+            100% { transform: scale(1); box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4); }
+        }
+
+        #noBtn {
+            background: white;
+            color: #b1b1b1;
+            position: fixed;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            z-index: 999;
+        }
+
+        /* Success Note Styling */
+        .love-note {
+            font-family: 'Indie Flower', cursive;
+            font-size: 1.4rem;
+            color: #555;
+            margin-top: 1.5rem;
+            line-height: 1.4;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease 0.5s;
+        }
+
+        .show-note {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <script>
+        // Background floating hearts
+        function createHearts() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = ['❤️', '💖', '💝', '💕'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+            heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+        setInterval(createHearts, 400);
+    </script>
+
+    <div id="container">
+        <div id="askPhase">
+            <h1>Will you be mine?</h1>
+            <div class="gif-container">
+                <img id="mainGif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHM3Nmg1azZreW00YjV2eGZqYmZ6eGZ6eGZ6eGZ6eGZ6eGZ6ZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/qUIm586L5dBX4W6yYx/giphy.gif" alt="Puppy Eyes">
+            </div>
+            <div class="buttons">
+                <button id="yesBtn">YES!</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <div id="successPhase" class="hidden">
+            <h1>Yay! ❤️</h1>
+            <div class="gif-container">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHM3Nmg1azZreW00YjV2eGZqYmZ6eGZ6eGZ6eGZ6eGZ6eGZ6ZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l0HlIDueXKH6vNYTC/giphy.gif" alt="Celebration">
+            </div>
+            <div id="note" class="love-note">
+                "I promise to make every day feel like Valentine's Day. <br> I can't wait to spend it with you! ✨"
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const askPhase = document.getElementById('askPhase');
+        const successPhase = document.getElementById('successPhase');
+        const note = document.getElementById('note');
+
+        function moveButton() {
+            const padding = 100;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveButton(); });
+
+        yesBtn.addEventListener('click', () => {
+            askPhase.classList.add('hidden');
+            noBtn.classList.add('hidden');
+            successPhase.classList.remove('hidden');
+            
+            // Trigger the note and extra hearts
+            setTimeout(() => { note.classList.add('show-note'); }, 100);
+            for(let i=0; i<30; i++) {
+                setTimeout(createHearts, i * 50);
+            }
+        });
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Sacramento&family=Indie+Flower&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff85a1;
+            --soft-pink: #fbb1bd;
+            --deep-pink: #ff4d6d;
+            --glass: rgba(255, 255, 255, 0.7);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffb3c1 100%);
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Floating Background Hearts */
+        .heart {
+            position: absolute;
+            color: var(--primary-pink);
+            pointer-events: none;
+            animation: float 6s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Main Glass Card */
+        #container {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 2.5rem;
+            border-radius: 40px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            max-width: 450px;
+            width: 85%;
+            z-index: 10;
+            transition: all 0.8s ease;
+        }
+
+        h1 {
+            font-family: 'Sacramento', cursive;
+            color: var(--deep-pink);
+            font-size: 3.8rem;
+            margin: 0 0 1rem 0;
+        }
+
+        .gif-container img {
+            width: 100%;
+            max-width: 220px;
+            border-radius: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border: 5px solid white;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 2rem;
+        }
+
+        button {
+            padding: 14px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #yesBtn {
+            background: var(--deep-pink);
+            color: white;
+            box-shadow: 0 5px 20px rgba(255, 77, 109, 0.4);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4); }
+            50% { transform: scale(1.08); box-shadow: 0 5px 25px rgba(255, 77, 109, 0.6); }
+            100% { transform: scale(1); box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4); }
+        }
+
+        #noBtn {
+            background: white;
+            color: #b1b1b1;
+            position: fixed;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            z-index: 999;
+        }
+
+        /* Success Note Styling */
+        .love-note {
+            font-family: 'Indie Flower', cursive;
+            font-size: 1.4rem;
+            color: #555;
+            margin-top: 1.5rem;
+            line-height: 1.4;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease 0.5s;
+        }
+
+        .show-note {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <script>
+        // Background floating hearts
+        function createHearts() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = ['❤️', '💖', '💝', '💕'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+            heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+        setInterval(createHearts, 400);
+    </script>
+
+    <div id="container">
+        <div id="askPhase">
+            <h1>Will you be mine?</h1>
+            <div class="gif-container">
+                <img id="mainGif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHM3Nmg1azZreW00YjV2eGZqYmZ6eGZ6eGZ6eGZ6eGZ6eGZ6ZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/qUIm586L5dBX4W6yYx/giphy.gif" alt="Puppy Eyes">
+            </div>
+            <div class="buttons">
+                <button id="yesBtn">YES!</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <div id="successPhase" class="hidden">
+            <h1>Yay! ❤️</h1>
+            <div class="gif-container">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHM3Nmg1azZreW00YjV2eGZqYmZ6eGZ6eGZ6eGZ6eGZ6eGZ6ZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l0HlIDueXKH6vNYTC/giphy.gif" alt="Celebration">
+            </div>
+            <div id="note" class="love-note">
+                "I promise to make every day feel like Valentine's Day. <br> I can't wait to spend it with you! ✨"
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const askPhase = document.getElementById('askPhase');
+        const successPhase = document.getElementById('successPhase');
+        const note = document.getElementById('note');
+
+        function moveButton() {
+            const padding = 100;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveButton(); });
+
+        yesBtn.addEventListener('click', () => {
+            askPhase.classList.add('hidden');
+            noBtn.classList.add('hidden');
+            successPhase.classList.remove('hidden');
+            
+            // Trigger the note and extra hearts
+            setTimeout(() => { note.classList.add('show-note'); }, 100);
+            for(let i=0; i<30; i++) {
+                setTimeout(createHearts, i * 50);
+            }
+        });
+    </script>
+</body>
+</html>
